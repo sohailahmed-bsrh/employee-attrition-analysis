@@ -13,7 +13,7 @@ from sklearn.metrics import roc_auc_score, confusion_matrix
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="HR Workforce Intelligence & Attrition Portal | Sohail Ahmed",
-    page_icon="👥",
+    page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -75,7 +75,7 @@ df_raw = load_data()
 # Sidebar Filters
 # ---------------------------------------------------------
 st.sidebar.image("https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=80", use_container_width=True)
-st.sidebar.title("👥 HR Intelligence")
+st.sidebar.title("HR Workforce Intelligence")
 st.sidebar.markdown("**Portfolio Project by Sohail Ahmed**")
 st.sidebar.markdown("---")
 
@@ -159,11 +159,11 @@ model, model_features, model_auc, model_cm, feature_importance_df = train_attrit
 # Tabs Structure
 # ---------------------------------------------------------
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📊 Executive HR Dashboard",
-    "🏢 Roles & Career Dynamics",
-    "🎯 Live Employee Attrition Risk Calculator",
-    "📈 Predictive Diagnostics",
-    "📖 Methodology & Documentation"
+    "Executive HR Dashboard",
+    "Roles & Career Dynamics",
+    "Attrition Risk Calculator",
+    "Predictive Diagnostics",
+    "Methodology & Documentation"
 ])
 
 # ---------------------------------------------------------
@@ -304,7 +304,7 @@ with tab3:
 
         with c_g2:
             if risk_prob > 0.45:
-                st.error(f"🚨 **HIGH ATTRITION RISK ({risk_prob*100:.1f}%)**")
+                st.error(f"**High Attrition Risk ({risk_prob*100:.1f}%)**")
                 st.markdown("""
                 **Primary Contributing Factors:**
                 - Continuous overtime hours driving cognitive and physical fatigue.
@@ -312,17 +312,17 @@ with tab3:
                 - Long commute distance with suboptimal work-life balance.
 
                 **Prescriptive HR Interventions:**
-                - 🛑 Rebalance project workload immediately to eliminate mandatory overtime.
-                - 🏠 Authorize a hybrid/remote work schedule (2-3 days remote) to mitigate commute burden.
-                - 💼 Conduct a 1-on-1 career development and compensation review session.
+                - Rebalance project workload immediately to eliminate mandatory overtime.
+                - Authorize a hybrid/remote work schedule (2-3 days remote) to mitigate commute burden.
+                - Conduct a 1-on-1 career development and compensation review session.
                 """)
             elif risk_prob > 0.20:
-                st.warning(f"⚠️ **MODERATE TURNOVER RISK ({risk_prob*100:.1f}%)**")
+                st.warning(f"**Moderate Turnover Risk ({risk_prob*100:.1f}%)**")
                 st.markdown("""
                 **Recommendations:** Review promotion timeline and provide leadership mentorship opportunities.
                 """)
             else:
-                st.success(f"🌟 **STABLE RETENTION PROFILE ({risk_prob*100:.1f}%)**")
+                st.success(f"**Stable Retention Profile ({risk_prob*100:.1f}%)**")
                 st.markdown("""
                 **Status:** Highly engaged employee profile. Ideal candidate for critical projects and high-impact initiatives.
                 """)
